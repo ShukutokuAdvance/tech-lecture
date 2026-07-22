@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>当たり判定</title>
+  <link rel="stylesheet" href="style.css?v=5">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.9.4/p5.min.js"></script>
+  <script src="sketch.js?v=16" defer></script>
+</head>
+<body>
+  <main id="canvas-container"></main>
+
+  <aside id="sidebar">
+    <h1>当たり判定</h1>
+    <p class="lead">ボール・パドルをドラッグで移動。点にホバー → クリックで座標を表示。<br>余白をドラッグで全体を移動。値は直接入力でも変更可。</p>
+
+    <div id="status" class="status">
+      <span class="status-label">判定</span>
+      <span id="status-value" class="status-value">—</span>
+    </div>
+
+    <ul class="vars">
+      <li>
+        <div class="var-info"><code>paddleX</code><span class="desc">パドル左端の x 座標</span></div>
+        <input type="number" class="cell-input" id="in-paddleX" step="1">
+      </li>
+      <li>
+        <div class="var-info"><code>paddleY</code><span class="desc">パドル上端の y 座標</span></div>
+        <input type="number" class="cell-input" id="in-paddleY" step="1">
+      </li>
+      <li>
+        <div class="var-info"><code>paddleWidth</code><span class="desc">パドルの幅</span></div>
+        <input type="number" class="cell-input" id="in-paddleWidth" min="1" step="1">
+      </li>
+      <li>
+        <div class="var-info"><code>ballRadius</code><span class="desc">ボールの半径</span></div>
+        <input type="number" class="cell-input" id="in-ballRadius" min="1" step="1">
+      </li>
+      <li>
+        <div class="var-info"><code>ballX</code><span class="desc">ボール中心の x 座標</span></div>
+        <input type="number" class="cell-input" id="in-ballX" step="1">
+      </li>
+      <li>
+        <div class="var-info"><code>ballY</code><span class="desc">ボール中心の y 座標</span></div>
+        <input type="number" class="cell-input" id="in-ballY" step="1">
+      </li>
+    </ul>
+
+    <div class="hint">
+      <p>ボール中心が青い領域<br>（幅 <code>paddleWidth</code> × 高さ <code>ballRadius</code>）<br>に入るとヒット。</p>
+    </div>
+
+    <div class="field">
+      <div class="field-head">
+        <label for="font-slider">描画パネルの文字サイズ</label>
+        <span id="font-value" class="field-value">1.0×</span>
+      </div>
+      <div class="font-controls">
+        <button id="font-minus" type="button" aria-label="文字サイズを小さく">−</button>
+        <input id="font-slider" type="range" min="0.5" max="1.8" step="0.1" value="1">
+        <button id="font-plus" type="button" aria-label="文字サイズを大きく">＋</button>
+      </div>
+    </div>
+
+    <div class="controls">
+      <button id="clear-btn" type="button">選択を全解除</button>
+      <button id="reset-btn" type="button">位置をリセット</button>
+    </div>
+  </aside>
+</body>
+</html>
